@@ -69,7 +69,7 @@ def Task_functions(status):
             save_tasks()
             print('tareas guardadas')
             dumb_value=str(input('para volver a menu ingrese cualquier cosa'))
-            print(dumb_value)#este valor tonto no me gusta que se podria hacer?
+            print(dumb_value)#este valor tonto no me gusta que se podria hacer? esperanding respuesta
             menu()
         case 7:
             save_tasks()
