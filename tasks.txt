@@ -1,3 +1,5 @@
 Este es un txt normalito
 linea interesante
 linea interesante 2
+linea diferente
+linea diferente 2
