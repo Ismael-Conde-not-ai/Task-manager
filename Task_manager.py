@@ -2,25 +2,30 @@ import json
 #from tabulate import tabulate
 import pprint
 #Global variables
+import os
+import subprocess
+#console functions
 List_Of_Tasks =[]
 
-# Guardar en archivo .txt al ejecutar EXIT
-def save_tasks(filename="tasks.txt"):
+
+# Guardar en archivo .json al ejecutar EXIT
+def save_tasks(filename="tasks.json"):
     with open(filename, "w", encoding="utf-8") as f:
         json.dump(List_Of_Tasks, f, ensure_ascii=False, indent=4) 
-# Recuperar desde archivo .txt
-def load_tasks(filename="tasks.txt"):
+# Recuperar desde archivo .json
+def load_tasks(filename="tasks.json"):
     global List_Of_Tasks
     try:
         with open(filename, "r", encoding="utf-8") as f:
             List_Of_Tasks = json.load(f)
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError):
         List_Of_Tasks = [] # si no existe el archivo, empezamos con lista vacía
 
 load_tasks()
 
 #Menu of options
 def menu():
+    Console_clear()
     print(''' 
                    TASK MANAGER
           MENU
@@ -29,8 +34,7 @@ def menu():
           3. COMPLETE TASK
           4. EDIT TASK
           5. DELETE TASK
-          6. SAVE TASK
-          7. EXIT
+          6. EXIT
           ''')
     valid_option = True
     Option_user=0
@@ -43,35 +47,32 @@ def menu():
     Task_functions(Option_user)
 #Select functions
 def Task_functions(status):
-    dumb_value = "Dumb"
     match status:
         case 1:
             Add_task()
-            dumb_value=str(input('para volver a menu ingrese cualquier cosa'))
+            save_tasks()
+            input('para volver a menu ingrese cualquier cosa')
             menu()
         case 2:
             View_tasks()
-            dumb_value=str(input('para volver a menu ingrese cualquier cosa'))
+            input('para volver a menu ingrese cualquier cosa')
             menu()
         case 3:
             Complete_task()
-            dumb_value=str(input('para volver a menu ingrese cualquier cosa'))
+            save_tasks()
+            input('para volver a menu ingrese cualquier cosa')
             menu()
         case 4:
             Edit_task()
-            dumb_value=str(input('para volver a menu ingrese cualquier cosa'))
+            save_tasks()
+            input('para volver a menu ingrese cualquier cosa')
             menu()
         case 5:
             Delete_task()
-            dumb_value=str(input('para volver a menu ingrese cualquier cosa'))
+            save_tasks()
+            input('para volver a menu ingrese cualquier cosa')
             menu()
         case 6:
-            save_tasks()
-            print('tareas guardadas')
-            dumb_value=str(input('para volver a menu ingrese cualquier cosa'))
-            print(dumb_value)#este valor tonto no me gusta que se podria hacer? esperanding respuesta
-            menu()
-        case 7:
             save_tasks()
             print('Bye Bye')
             
@@ -125,7 +126,12 @@ def Delete_task():
     r=List_Of_Tasks.pop(stado)
     print(f"La tarea removida es: {r}")
 
+def Console_clear():
+    command = "cls" if os.name == "nt" else "clear"
+    subprocess.run(command, shell=True, check=False)
+
 #print(List_Of_Tasks)
 menu()
+load_tasks()
 save_tasks()
 #GitHub connected successfully
